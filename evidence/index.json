@@ -1,0 +1,242 @@
+[
+  {
+    "id": "E01",
+    "path": "evidence/e01-agent.png",
+    "title": "The Ubuntu collector is running",
+    "note": "The agent service is active. The process list includes wazuh-logcollector and wazuh-syscheckd.",
+    "source": "Assignment 1",
+    "image": 12,
+    "bounds": [
+      0,
+      8,
+      736,
+      246
+    ],
+    "sha256": "c64056cd4aa57a9b9d7ce6ef0b353d4cb603aabcc6dd3d4ed3236ad5c963b4f9"
+  },
+  {
+    "id": "E02",
+    "path": "evidence/e02-ids-events.png",
+    "title": "IDS events reach Wazuh",
+    "note": "The visible rows show ubuntu-agent, level 6 and rule 20101. The 953 hits cover the entire query window.",
+    "source": "Assignment 1",
+    "image": 13,
+    "bounds": [
+      10,
+      292,
+      1485,
+      567
+    ],
+    "sha256": "57ca86f528cac521dfdb7b8ffd1e00c23f809c1b06c3ed6333e081df3832b63d"
+  },
+  {
+    "id": "E03",
+    "path": "evidence/e03-snort-version.png",
+    "title": "Identify the sensor build",
+    "note": "The version banner records Snort 2.9.15.1 GRE, build 15125. This matters when reading the local rule syntax.",
+    "source": "Week 4, task 1",
+    "image": 23,
+    "bounds": [
+      10,
+      102,
+      723,
+      279
+    ],
+    "sha256": "782e42bf61980419be746f3e532224056df2432844ee95859507b2568e6f1083"
+  },
+  {
+    "id": "E04",
+    "path": "evidence/e04-config-check.png",
+    "title": "Check the configuration",
+    "note": "Snort reports successful configuration validation. This check alone cannot show whether traffic matched a rule.",
+    "source": "Week 4, task 1",
+    "image": 25,
+    "bounds": [
+      0,
+      363,
+      721,
+      503
+    ],
+    "sha256": "a29d88802fcd6c1879f9dd55c0a5719a7539e4189519a8ebc368ea57ca2ee14f"
+  },
+  {
+    "id": "E05",
+    "path": "evidence/e05-icmp-rule.png",
+    "title": "Read the ICMP signature",
+    "note": "The visible local rule uses SID 1000001, revision 1. Its message says ping, but the condition covers ICMP broadly.",
+    "source": "Week 4, task 2",
+    "image": 9,
+    "bounds": [
+      77,
+      78,
+      1000,
+      223
+    ],
+    "sha256": "4daec695f6405e8a382210526c31d9f9ed06f73c97c928af79c10c64c609beae"
+  },
+  {
+    "id": "E06",
+    "path": "evidence/e06-snort-output.png",
+    "title": "Match the signature to output",
+    "note": "The console repeats [1:1000001:1] with ICMP Ping Detected. Addresses are outside this excerpt.",
+    "source": "Week 4, task 2",
+    "image": 11,
+    "bounds": [
+      12,
+      164,
+      791,
+      382
+    ],
+    "sha256": "250b7e3e41a8732d5848606a17feff5c289f9b2c3b9dfe5ef8331b8e4bdc0df3"
+  },
+  {
+    "id": "E07",
+    "path": "evidence/e07-local-rules.png",
+    "title": "Inspect three local rules",
+    "note": "The editor shows rules 100010, 100011 and 100012. Some descriptions extend beyond the original terminal width.",
+    "source": "Week 4, task 2",
+    "image": 1,
+    "bounds": [
+      6,
+      81,
+      736,
+      445
+    ],
+    "sha256": "8e08017dc11b5fdb9ba12c8fba287de5f52b51adb67f8ee1a6b39052a6ea8ae0"
+  },
+  {
+    "id": "E08",
+    "path": "evidence/e08-events.png",
+    "title": "Find the indexed detections",
+    "note": "The dashboard shows 100011 and 100012 at level 12. Their surrounding rows include a separate privileged-command rule.",
+    "source": "Week 4, task 2",
+    "image": 31,
+    "bounds": [
+      18,
+      79,
+      1285,
+      352
+    ],
+    "sha256": "c8f57fc39b6fabbbb505e18406229c88eecc4cdd3d2d2d0532ec48969c62ed55"
+  },
+  {
+    "id": "E09",
+    "path": "evidence/e09-sudo-denial.png",
+    "title": "Confirm the sudo result",
+    "note": "Rule 100011 appears with user NOT in sudoers. The record supports a denied attempt. The terminal clipped the first column.",
+    "source": "Week 4, task 2",
+    "image": 7,
+    "bounds": [
+      0,
+      297,
+      724,
+      487
+    ],
+    "sha256": "1af1949b36d3a9f4b724d7a5742d6911e48c9d1a6328c832d95b94a847af30a4"
+  },
+  {
+    "id": "E10",
+    "path": "evidence/e10-session.png",
+    "title": "Check the account-creation label",
+    "note": "Rule 100012 labels this as a new account. The source line instead records a PAM session opening for testuser.",
+    "source": "Week 4, task 2",
+    "image": 2,
+    "bounds": [
+      0,
+      135,
+      729,
+      287
+    ],
+    "sha256": "0cc2eea3f49ea6f13a42238aa1108b70c017c409897f85730e49d23e1ea7850a"
+  },
+  {
+    "id": "E11",
+    "path": "evidence/e11-user-context.png",
+    "title": "Distinguish a profile change",
+    "note": "The chfn decoder and full_log identify a change to user information. The log source is /var/log/auth.log.",
+    "source": "Assignment 2",
+    "image": 11,
+    "bounds": [
+      9,
+      239,
+      626,
+      635
+    ],
+    "sha256": "3d948639763ab0b2f9bff2a956abd66fc32d2a050fe37797251c1e320cc699e2"
+  },
+  {
+    "id": "E12",
+    "path": "evidence/e12-status.png",
+    "title": "Read the whole command",
+    "note": "The sudo event contains systemctl status wazuh-manager. This shows a status query, with no evidence here of a service stop.",
+    "source": "Assignment 6",
+    "image": 8,
+    "bounds": [
+      286,
+      491,
+      1257,
+      661
+    ],
+    "sha256": "202a97bb975cb1b2ce7b54bb15d9bab9500f1afa5d1af00c33837a1c2d2e4780"
+  },
+  {
+    "id": "E13",
+    "path": "evidence/e13-changes.png",
+    "title": "Order nearby host changes",
+    "note": "At 12:47:42 the dashboard shows package activity. Rule 533 follows at 12:48:46, then another package event at 12:48:47.",
+    "source": "Assignment 7",
+    "image": 9,
+    "bounds": [
+      10,
+      278,
+      1275,
+      478
+    ],
+    "sha256": "6d2e43ae1da86503553da925d836d72c4abf68effb3893fbb458cf95f5197dc4"
+  },
+  {
+    "id": "E14",
+    "path": "evidence/e14-distribution.png",
+    "title": "Count by rule description",
+    "note": "The top-ten table shows 830 invalid-user messages, 103 PAM login failures and 100 custom SSH alerts. One activity can generate several records.",
+    "source": "Week 4, task 2",
+    "image": 43,
+    "bounds": [
+      0,
+      134,
+      1268,
+      640
+    ],
+    "sha256": "8ad2d43215626c9d181a44158f81af9bfcfa17708a1ff8863021a90b2e94499d"
+  },
+  {
+    "id": "E15",
+    "path": "evidence/e15-queue.png",
+    "title": "Review a mixed queue",
+    "note": "Rule 100010 appears at 10:33:09. Rule 100012 appears at 10:35:20. The same view contains package activity and a listening-port change.",
+    "source": "Assignment 8",
+    "image": 1,
+    "bounds": [
+      10,
+      315,
+      1267,
+      758
+    ],
+    "sha256": "1dfdc817a0402866d0cbf29dd6d5053ba1f956a1f9be7987d933ae2c6f5c844d"
+  },
+  {
+    "id": "E16",
+    "path": "evidence/e16-chart.png",
+    "title": "Compare alert volumes",
+    "note": "The horizontal bar chart orders rule descriptions by count. A high-volume category is a place to begin sampling.",
+    "source": "Week 4, task 2",
+    "image": 42,
+    "bounds": [
+      26,
+      225,
+      1265,
+      778
+    ],
+    "sha256": "44258dc5e5af9f340a258d0c5d2ffba451a4c0d53c013e35aa5e1f7df7e7315a"
+  }
+]

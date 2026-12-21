@@ -1,0 +1,11 @@
+evidence,rule_description,count
+E14,sshd: Attempt to login using a non-existent user,830
+E14,PAM: User login failed.,103
+E14,Custom Alert: Multiple SSH login failures (Brute Force),100
+E14,Maximum authentication attempts exceeded.,96
+E14,Dpkg (Debian Package) half configured.,64
+E14,New dpkg (Debian Package) installed.,41
+E14,Apparmor DENIED,40
+E14,Custom Alert: New user account created,22
+E14,PAM: Login session closed.,16
+E14,PAM: Multiple failed logins in a small period of time.,13
